@@ -111,8 +111,18 @@ public class EvaluadorCandidatos {
            entrada.nextLine();
 	}
     }
-    
 
+    int operacionBits = (idLote & 1);
+    String nodoAsignado = "";
+
+    if (operacionBits == 0) {
+      nodoAsignado = "NODO-PAR-A";
+    } else {
+        nodoAsignado = "NODO-IMPAR-B";
+      }
+
+    System.out.println("\n\tServidor ---> " + operacionBits + " asignado a " + nodoAsignado);
+       
 
     entrada.close();
   }
