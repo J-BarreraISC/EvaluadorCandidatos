@@ -81,10 +81,10 @@ public class EvaluadorCandidatos {
     final double NOTA_EXCELENCIA = 90.0;
 
     System.out.println("");
-    System.out.println("============================================================");
-    System.out.println("          SISTEMA DE EVALUACIÓN DE CANDIDATOS                ");
-    System.out.println("============================================================");
-    System.out.println("\n\tCONFIGURACIÓN DEL LOTE\n");
+    System.out.println("========================================================================================================================");
+    System.out.println("\t\t\t\t\tSISTEMA DE EVALUACIÓN DE CANDIDATOS                ");
+    System.out.println("========================================================================================================================");
+    System.out.println("\n\tMÓDULO 1. CONFIGURACIÓN DEL LOTE\n");
 
     System.out.print("\n - Ingrese su código de reclutador: ");
     String codigoReclutador = entrada.nextLine().trim().toUpperCase();
@@ -119,10 +119,29 @@ public class EvaluadorCandidatos {
       nodoAsignado = "NODO-PAR-A";
     } else {
         nodoAsignado = "NODO-IMPAR-B";
-      }
+    }
 
     System.out.println("\n\tServidor ---> " + operacionBits + " asignado a " + nodoAsignado);
        
+    int totalCandidatos = 0;
+ 
+    while (totalCandidatos <= 0) {
+      System.out.print("\n - Cantidad de candidatos a evaluar: ");
+      if (entrada.hasNextInt()) {
+       totalCandidatos = entrada.nextInt();
+        entrada.nextLine();
+        if (totalCandidatos <= 0) {
+          System.out.println("\n\t[ERROR] - Debe evaluar al menos a un candidato.\n");
+ 	} 
+      } else {
+	    System.out.println("\n\t[ERROR] - No se permiten letras ni símbolos, solo números enteros positivos.\n");
+	    entrada.nextLine();
+        }
+    }
+
+    System.out.println("\n========================================================================================================================");
+
+    // MÓDULO 2: EVALUACIÓN ITERATIVA DEL LOTE (for, while anidado, Math)
 
     entrada.close();
   }
