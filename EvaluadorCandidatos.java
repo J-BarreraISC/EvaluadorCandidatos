@@ -67,12 +67,15 @@
  */
 
 import java.util.Scanner;
+import java.util.NoSuchElementException;
 import java.text.DecimalFormat;
 
 public class EvaluadorCandidatos {
 
   public static void main(String[] args) {
     Scanner entrada = new Scanner(System.in);
+
+    try {
        
     // MÓDULO 1: CONFIGURACIÓN Y ENRUTAMIENTO POR BITS (String, while, Bits)
 
@@ -143,6 +146,11 @@ public class EvaluadorCandidatos {
 
     // MÓDULO 2: EVALUACIÓN ITERATIVA DEL LOTE (for, while anidado, Math)
 
-    entrada.close();
+    } catch (NoSuchElementException e) {
+        System.out.println("\n\n\t[SISTEMA] - Ejecución cancelada por el usuario.\n");
+    } finally {
+      entrada.close();
+    }
+
   }
 }
