@@ -146,6 +146,42 @@ public class EvaluadorCandidatos {
 
     // MÓDULO 2: EVALUACIÓN ITERATIVA DEL LOTE (for, while anidado, Math)
 
+    System.out.println("\n\tMÓDULO 2. EVALUACIÓN DE CANDIDATOS\n");
+
+    double sumaNotas = 0.0, notaMayor = -1.0, notaMenor = 101.0;
+    int aprobados = 0, excelencia = 0; 
+
+    for (int i = 1; i <= totalCandidatos; i++) {
+      System.out.print("\nIngrese el nombre del candidato " + i + ": ");
+      String nombreCandidato = entrada.nextLine().trim();
+
+      while(nombreCandidato.isEmpty()) {
+	System.out.print("\n\t[Error] - El nombre no puede queda Vacío. Ingrese el nombre:");
+        nombreCandidato = entrada.nextLine().trim();
+      }
+
+      double nota = -1.0;
+
+      while(nota < 0 || nota > PUNTAJE_MAXIMO) {
+	System.out.print("Ingrese la calificación de " + nombreCandidato + ": ");
+	if (entrada.hasNextDouble()) {
+	  nota = entrada.nextDouble();
+	  entrada.nextLine();
+	  if (nota < 0 || nota > PUNTAJE_MAXIMO) {
+	    System.out.println("\n\t[Error] - La nota debe estar entre 0 y " + PUNTAJE_MAXIMO + ".\n");
+	  }
+	} else {
+	    System.out.println("\n\t[Error] - Solo se permiten números.\n");
+	    entrada.nextLine();
+	  }
+      }
+
+
+
+
+    }
+    System.out.println("\n========================================================================================================================");
+
     } catch (NoSuchElementException e) {
         System.out.println("\n\n\t[SISTEMA] - Ejecución cancelada por el usuario.\n");
     } finally {
