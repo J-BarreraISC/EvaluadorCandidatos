@@ -174,13 +174,27 @@ public class EvaluadorCandidatos {
 	    System.out.println("\n\t[Error] - Solo se permiten números.\n");
 	    entrada.nextLine();
 	  }
+	} // while
+
+      sumaNotas += nota;
+      notaMayor = Math.max(notaMayor,nota);
+      notaMenor = Math.min(notaMenor,nota);
+
+      if (nota >= NOTA_EXCELENCIA) { 
+	aprobados++;
+        excelencia++;
+        System.out.println("\tEstatus: [CANDIDATO DESTACADO]\n");
+      } else if (nota >= NOTA_MINIMA_APROBACION){
+	  aprobados++;
+	  System.out.println("\tEstatus: [APROBADO]");
+      } else {
+	System.out.println("\tEstatus: [NO APTO]");
       }
 
+    } // for
 
 
-
-    }
-    System.out.println("\n========================================================================================================================");
+System.out.println("\n========================================================================================================================");
 
     } catch (NoSuchElementException e) {
         System.out.println("\n\n\t[SISTEMA] - Ejecución cancelada por el usuario.\n");
